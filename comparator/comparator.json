@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RelHeights",
+  "definition_names": [],
+  "theorem_names": [
+    "RelHeights.thm4_local_bound",
+    "RelHeights.thm4_slope_division",
+    "RelHeights.thm6_det_factor",
+    "RelHeights.thm6_trace_pairing",
+    "RelHeights.thm6_conjugate_discr",
+    "RelHeights.thm6_order_formula",
+    "RelHeights.thm6_local_inequality",
+    "RelHeights.thm6_local_to_global",
+    "RelHeights.thm8_c_recursion",
+    "RelHeights.thm8_E_binom",
+    "RelHeights.thm8_E_shift",
+    "RelHeights.thm8_E_bounds",
+    "RelHeights.thm8_E_scale",
+    "RelHeights.thm8_E_superadditive",
+    "RelHeights.thm8_E_ramification",
+    "RelHeights.thm8_distinct_exponents",
+    "RelHeights.thm8_normal_order_group",
+    "RelHeights.thm8_normal_order_blocks",
+    "RelHeights.thm8_step4_cost",
+    "RelHeights.thm8_E_single_positive",
+    "RelHeights.appE_table_ratio",
+    "RelHeights.appE_alternating",
+    "RelHeights.appE_sum_rpow_le",
+    "RelHeights.appE_galois_absorb",
+    "RelHeights.appE_fixed_point_average",
+    "RelHeights.abelian_half_characters",
+    "RelHeights.endpoint_double_root",
+    "RelHeights.optimality_eta_eps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

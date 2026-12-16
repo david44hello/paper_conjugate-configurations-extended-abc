@@ -1,0 +1,45 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem 1 (compact comparison)	283-292		NOT-FORMALIZED	Not formalized here: rests on the cited comparison inputs [W,V,ACH] (tensor comparison, placewise choice, residue-field approximation) and on heights of points of unbounded degree, which this development does not build.
+Theorem 2 (field cost) and (2.3) Z-specializations	294-312		NOT-FORMALIZED	Not formalized: rests on Theorem 1 and the transport lemmas of Appendix A. Explicit steps of the abelian, solvable and Galois-tower cases are rows below.
+Theorem 3 (base estimate)	407-412		NOT-FORMALIZED	Not formalized: rests on Theorems 1-2, toroidalization and logarithmic differentials on smooth projective pairs.
+Theorem 4	516-522		NOT-FORMALIZED	Not formalized as a height inequality. The local determinant bound and the final slope division of its proof are the next two rows.
+Theorem 4, proof: local bound 1 - q_I <= sum (1 - 1/e_i + d_i/e_i)	596-604	RelHeights.thm4_local_bound	PROVED-GIVEN	PROVED GIVEN the geometric inputs of the paper as hypotheses: q_I >= 0; q_I >= 1 when no label is marked and all e_i = 1; q_I >= 1/e when no label is marked and a single e_i = e > 1.
+Theorem 4, proof: slope min(1, m/(2l)) by division	608-612	RelHeights.thm4_slope_division	PROVED	From l h <= l R + min(l, m/2) Delta + err and l > 0: h <= R + min(1, m/(2l)) Delta + err/l (real inequality).
+Theorem 5	620-625		NOT-FORMALIZED	Not formalized here: rests on Theorem 3, a modified Arakelov lattice on logarithmic cotangent sheaves, Harder-Narasimhan descent [GKP] and algebraic integrability [CP].
+Theorem 6	627-632		NOT-FORMALIZED	Not formalized as a height inequality. The algebra and local estimate of its proof (Section 4.4) are the next six rows.
+Theorem 6, proof: det(C diag(U^t,...,U^t)) = det C (det U)^n	771-774	RelHeights.thm6_det_factor	PROVED	Matrices over any commutative ring; n diagonal blocks.
+Theorem 6, proof: U^t U is the trace-pairing matrix; (det U)^2 = Disc	774-776	RelHeights.thm6_trace_pairing	PROVED	Finite separable field extension L/K, basis u, embeddings into an algebraically closed field E.
+Theorem 6, proof: conjugate determinant (det Phi)^2 = (det C)^2 Disc^n	771-779	RelHeights.thm6_conjugate_discr	PROVED	Phi written entrywise from the conjugates e_i(u_j) of a basis of L/K; the source of the factor Disc^(n/2).
+Theorem 6, proof: order formula q_v = ord_v(det C) + (n/2) d_v	776-779	RelHeights.thm6_order_formula	PROVED	Stated without division for any valuation (multiplicative): v(det Phi)^2 = v(det C)^2 v(Disc)^n, given (det U)^2 = Disc.
+Theorem 6, proof: (4.9) whole-det-local	784-790	RelHeights.thm6_local_inequality	PROVED-GIVEN	PROVED GIVEN the residue fact of Section 3.2(i) as a hypothesis: if a_v = d_v = 0 and b_v = 1 then ord_v(det C) >= 1.
+Theorem 6, proof: weighted sum over places	791	RelHeights.thm6_local_to_global	PROVED-GIVEN	Finite weighted sum of whole-det-local with weights omega_v >= 0, GIVEN the same residue hypothesis at each place. Heights and Theorem 3 are not formalized.
+Theorem 7	810-816		NOT-FORMALIZED	Not formalized: rests on Theorem 3 and linear-series proximity bounds on varieties.
+Theorem 8	860-866		NOT-FORMALIZED	Not formalized as a height inequality. The weight E(a) and the explicit steps of its proof (Appendix C.3) are the rows below.
+Section 5.3: E(a) = min(a_n, n-1) at a single positive order	872	RelHeights.thm8_E_single_positive	PROVED	a = (0,...,0,t) with t >= 0, n >= 1.
+Appendix C.3, Step 1: recursion of c_j	1832-1835	RelHeights.thm8_c_recursion	PROVED	c is defined by its closed form; the paper's recursion c_1 = a_1, c_j = max(a_j, c_(j-1) + 1) is proved.
+Appendix C.3, (C.1) E-binom	1834-1836	RelHeights.thm8_E_binom	PROVED	E(a) = binom(s,2) - sum_j (c_j - a_j), for every integer list a.
+Appendix C.3, Step 1: shift invariance	1837	RelHeights.thm8_E_shift	PROVED	E(a + t) = E(a).
+Appendix C.3, Step 1: 0 <= E(a) <= binom(s,2)	1837	RelHeights.thm8_E_bounds	PROVED	For sorted a.
+Appendix C.3, Step 1: E does not decrease under a -> q a	1837	RelHeights.thm8_E_scale	PROVED	For sorted a and integer q >= 1.
+Appendix C.3, Step 1: superadditivity on partitions	1837-1841	RelHeights.thm8_E_superadditive	PROVED	For sorted a and any partition of the positions into sorted sublists.
+Appendix C.3, Step 1: E(e a) + C_n (e - 1) >= e E(a)	1845	RelHeights.thm8_E_ramification	PROVED	For every integer list a of length n and integer e >= 1.
+Appendix C.3, Step 3: distinct exponents, sum bound	1885-1891	RelHeights.thm8_distinct_exponents	PROVED	Distinct integers e_j >= a_j (a sorted) give sum e_j >= sum c_j. The Lean proof also proves the pointwise bound (j-th smallest exponent >= c_j) as a helper lemma; only the sum is a mapped row.
+Appendix C.3, Step 3: order of det(delta^i g_j)	1878-1893	RelHeights.thm8_normal_order_group	PROVED	Power series over any commutative ring with ord g_j >= a_j (a sorted), delta = u d/du: coefficients of det(delta^i g_j) below sum a_j + binom(s,2) - E(a) vanish.
+Appendix C.3, Step 3: Laplace expansion along all groups	1878-1895	RelHeights.thm8_normal_order_blocks	PROVED	Rows grouped by color with arbitrary orders d_i of delta = u d/du; ord g_(c,j) >= a_j (a sorted): coefficients of the determinant below sum a_j + sum_c binom(s_c,2) - E(a) vanish. The geometric selection of rows is not formalized.
+Appendix C.3, Step 4: local cost bound	1897-1906	RelHeights.thm8_step4_cost	PROVED	W(e_w - 1) + A - q max(0, A - E(a)) <= W(e_w - 1) + E(q a) for sorted a and q >= 1.
+Appendix A.2: lattice estimate (claim)	1081-1112		NOT-FORMALIZED	Not formalized here: rests on Minkowski lattices of fractional ideals and Euclidean transference [ASD].
+Lemma A.1 (ring-change transport), Lemma A.2 (helper-layer repair), Lemma A.3 (Kummer transport)	1362; 1475; 1543		NOT-FORMALIZED	Not formalized: transport matrices between integer-ring boxes over number fields of unbounded degree.
+Section A.8: abelian cost, at least half the characters	1625-1630	RelHeights.abelian_half_characters	PROVED	Group-theoretic step: the complement of a proper subgroup of a finite group has at least half its elements. Conductor-discriminant formula not formalized.
+Section B.1: endpoint tests (families 1 and 2)	1638-1671		NOT-FORMALIZED	Not formalized: Eisenstein, Hensel and discriminant valuations in the two families. The rational double-root identities of family (1) are the next row.
+Section B.1, family (1): double-root identities	1650	RelHeights.endpoint_double_root	PROVED	Over Q: X^m - T_0(X - 1) and its derivative vanish at m/(m-1), T_0 = m^m/(m-1)^(m-1). Reduction modulo l not formalized.
+Section B.2: sharpness claim	1673-1735		NOT-FORMALIZED	Not formalized: the constructions of lines and maps f into P^n. The choice of eta and epsilon is the next row.
+Section B.2: choice of eta, epsilon	1723	RelHeights.optimality_eta_eps	PROVED	For beta < 1 - n/2 and b >= 1 there are eta, epsilon > 0 with epsilon + max(2 beta, 2 beta (1 - eta/b)) < 2 - n.
+Section C.2 (relative Autissier) and Section 6 (orbifold, moving forms, generalized Fermat)	840-846; 1790; 881		NOT-FORMALIZED	Not formalized: rests on Theorems 3, 5, 6 and heights on varieties.
+Lemma E.1 (base-extension stability)	1996-2005		NOT-FORMALIZED	Not formalized: local differents of extensions of local fields.
+Proposition E.2 (solvable normal closure)	2007-2017		NOT-FORMALIZED	Not formalized: Palfy-Wolf bound and Hilbert's different formula. The fixed-point averaging step is the next row.
+Proposition E.2, proof: fixed-point averaging	2012-2014	RelHeights.appE_fixed_point_average	PROVED	Finite group J acting on d letters, every nonidentity element fixing at most d/2 letters: 1 - #orbits/d >= (1/2)(1 - 1/|J|) (Burnside).
+Proposition E.3 (Galois towers)	2019-2050		NOT-FORMALIZED	Not formalized: the classification of finite simple groups and the minimal-degree tables [GMPS] are cited. The explicit numerical steps are the next four rows.
+Proposition E.3, Table 2: a/b <= 3/7	2028-2040	RelHeights.appE_table_ratio	PROVED	Each family's ratio a/b <= 3/7 over Q (classical families for all admissible j; ten exceptional and twisted families).
+Proposition E.3, proof: n << (n!/2)^(3/7)	2044	RelHeights.appE_alternating	PROVED	For n >= 5 (exists C > 0).
+Proposition E.3, proof: sum x_j^c << (prod x_j)^c	2049	RelHeights.appE_sum_rpow_le	PROVED	Real x_j >= 2, fixed c > 0 (exists K).
+Proposition E.3, proof: (u_k + D^(3/14))^2 << D^(3/7)	2049-2050	RelHeights.appE_galois_absorb	PROVED	u_k = 1 + log(2D), D >= 1 (exists C).
