@@ -60,18 +60,28 @@
 
 \title[Conjugate Configurations Flip the Discriminant Penalty Negative]{Conjugate Configurations Flip the Discriminant Penalty Negative and Unlock Exception-Free Extended abc}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 14, 2026. This version: December 16, 2026.}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.25295347}{December 14, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/KTAPX.IGBQE}{mathpreprints.org/KTAPX.IGBQE}}
 \subjclass[2020]{Primary 11G50, 14G40; Secondary 11D41, 11J97, 14E30}
 \keywords{Vojta's conjecture, relative logarithmic heights, conjugate configurations, logarithmic root discriminant, varying base fields, extended abc inequality, orbifold heights, generalized Fermat equations}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
-Let $X$ be a smooth projective $n$-fold over a number field, and let $P \in X(F)$ be a point over an extension $F$ of bounded degree $m$ over a varying base field $k$. Once we separate the base-field complexity $Z(k)$ from the relative logarithmic root discriminant $\Delta = \delta_F - \delta_k$, we obtain a truncated logarithmic height inequality whose relative discriminant carries optimal slope~$1$ outside a proper closed subset of $X$, and optimal signed slope $1 - n/2$ outside a proper closed subset of $\Sym^m X$ when $m \ge 2$. Thus on surfaces ($n = 2$), the relative discriminant is absent from the bound, and in dimension $n \ge 3$, it enters with a negative penalty. By ring-change and prime-cyclic Kummer transport, we establish explicit varying-base field costs that are linear in the root discriminant for abelian fields, with polylogarithmic degree multipliers for solvable closures and sublinear power-law multipliers for Galois towers. As applications, we prove two optimal subspace inequalities, an exception-free relative form of Granville's extended $abc$ inequality, uniform real-weight orbifold bounds, and sharp generalized Fermat discriminant tests. Key algebraic steps of the proofs are verified in Lean 4.\footnotemark[1]
+Let $X$ be a smooth projective $n$-fold over a number field, and let $P \in X(F)$ be a point over an extension $F$ of bounded degree $m$ over a varying base field $k$. Once we separate the base-field complexity $Z(k)$ from the relative logarithmic root discriminant $\Delta = \delta_F - \delta_k$, we obtain a truncated logarithmic height inequality whose relative discriminant carries optimal slope~$1$ outside a proper closed subset of $X$, and optimal signed slope $1 - n/2$ outside a proper closed subset of $\Sym^m X$ when $m \ge 2$. Thus on surfaces ($n = 2$), the relative discriminant is absent from the bound, and in dimension $n \ge 3$, it enters with a negative penalty. By ring-change and prime-cyclic Kummer transport, we establish explicit varying-base field costs that are linear in the root discriminant for abelian fields, with polylogarithmic degree multipliers for solvable closures and sublinear power-law multipliers for Galois towers. As applications, we prove two optimal subspace inequalities, an exception-free relative form of Granville's extended $abc$ inequality, uniform real-weight orbifold bounds, and sharp generalized Fermat discriminant tests.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\footnotetext[1]{We verify selected proof steps in Lean 4. For Theorem 8 these include the weight formula (C.1), superadditivity and the power-series determinant bound. For Theorem 6 they include the basis discriminant identity and the local bound (4.9). For Theorem 4 they include the local bound and the final division giving the slope. The local bounds take geometric order estimates as hypotheses. The eight height theorems remain outside this formalization. The proofs were checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_conjugate-configurations-extended-abc/tree/v1.38/lean}}\setcounter{footnote}{1}
+{\renewcommand{\footnotesize}{\fontsize{5.3}{5.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_conjugate-configurations-extended-abc/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}[topsep=1pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-16, 14:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25295347}{doi:10.5281/zenodo.25295347} (latest \href{https://doi.org/10.5281/zenodo.25295346}{25295346}) $\cdot$ \href{https://github.com/david44hello/paper_conjugate-configurations-extended-abc/tree/v1.38}{GitHub v1.38} $\cdot$ \href{https://hexagonmath.org/2612.02916}{Hexagon 2612.02916}
+\item \textbf{2026-12-23, 14:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25568179}{doi:10.5281/zenodo.25568179} $\cdot$ \href{https://github.com/david44hello/paper_conjugate-configurations-extended-abc/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_conjugate-configurations-extended-abc/tree/v1.38/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 25 of 28 checked statements are proved unconditionally (the slope division in~Section~3.3, the determinant factorization, trace pairing, conjugate discriminant, and valuation order formula in~Section~4.4, twelve weight-formula, superadditivity, ramification, power-series determinant, and Step~4 cost statements in~Section~5.3 and~Appendix~C.3, and eight group-index, double-root, optimality, fixed-point, and ratio bounds in~Appendices~A.8, B, and~E), and 3 (the local bound of~Section~3.3 and the local and weighted-sum inequalities~(4.9) of~Section~4.4) are proved from unformalized geometric order and residue estimates of~Sections~3.2--3.3 of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~1--8 as height inequalities, varying-base field costs, transport lemmas of~Appendix~A, toroidalizations, logarithmic differentials, orbifold/moving-form/generalized Fermat results, and cited comparison and finite-group inputs are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -2051,7 +2061,7 @@ and $\prod |T| = D_k$ (with $\sum x_j^c \ll_c (\prod x_j)^c$ for integers $x_j \
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \clearpage
 \begin{thebibliography}{GMPS}
